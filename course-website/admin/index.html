@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — BuildPath</title>
+<link rel="stylesheet" href="../frontend/css/style.css">
+<style>
+  .admin-shell { display: none; }
+  .admin-table { width: 100%; border-collapse: collapse; border: 1.5px solid var(--ink); border-radius: var(--radius); overflow: hidden; }
+  .admin-table th, .admin-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .admin-table th { font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink-faint); background: var(--paper-raised); }
+  .admin-table tr:last-child td { border-bottom: none; }
+  .admin-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 30px; align-items: start; }
+  .row-actions { display: flex; gap: 8px; }
+  textarea { width: 100%; padding: 10px 12px; border: 1.5px solid var(--line-strong); border-radius: var(--radius); font-family: var(--font-body); font-size: 14px; resize: vertical; min-height: 70px; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="../frontend/index.html" class="logo"><span class="mark"></span>BuildPath <span style="font-family: var(--font-mono); font-size: 12px; color: var(--orange); margin-left: 6px;">admin</span></a>
+    <div class="nav-actions" id="admin-nav-actions"></div>
+  </div>
+</header>
+
+<!-- Login gate -->
+<div class="form-page" id="admin-login-view">
+  <div class="form-card">
+    <h1>Admin login</h1>
+    <p class="sub">Sign in with an admin account to manage courses.</p>
+    <div id="form-msg" class="form-msg"></div>
+    <form id="admin-login-form">
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="admin@example.com" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Log in</button>
+    </form>
+  </div>
+</div>
+
+<!-- Admin dashboard -->
+<section class="section admin-shell" id="admin-shell">
+  <div class="wrap">
+    <span class="eyebrow">Manage</span>
+    <h2 style="margin: 10px 0 28px;">Courses</h2>
+
+    <div class="admin-grid">
+      <div class="form-card">
+        <h3 id="form-title" style="margin-bottom: 4px;">Add a course</h3>
+        <p class="sub" style="margin-bottom: 18px;">Fields marked required must be filled in.</p>
+        <div id="admin-form-msg" class="form-msg"></div>
+        <form id="course-form">
+          <input type="hidden" id="course-id">
+          <div class="field"><label for="title">Title *</label><input type="text" id="title" required></div>
+          <div class="field"><label for="slug">Slug *</label><input type="text" id="slug" placeholder="e.g. build-a-rest-api" required></div>
+          <div class="field"><label for="description">Description *</label><textarea id="description" required></textarea></div>
+          <div class="field"><label for="price">Price (INR) *</label><input type="number" id="price" min="0" required></div>
+          <div class="field"><label for="discountPrice">Discount price</label><input type="number" id="discountPrice" min="0"></div>
+          <div class="field"><label for="category">Category</label><input type="text" id="category" placeholder="Web development"></div>
+          <div class="field"><label for="level">Level</label>
+            <select id="level" style="width:100%; padding:12px 14px; border:1.5px solid var(--line-strong); border-radius: var(--radius); font-family: var(--font-body); font-size: 15px;">
+              <option>Beginner</option><option>Intermediate</option><option>Advanced</option>
+            </select>
+          </div>
+          <div class="field"><label for="instructor">Instructor</label><input type="text" id="instructor"></div>
+          <div class="field"><label for="duration">Duration</label><input type="text" id="duration" placeholder="e.g. 6h 30m"></div>
+          <div class="field"><label for="syllabus">Syllabus (one item per line)</label><textarea id="syllabus" placeholder="Setting up the project&#10;Building the API&#10;Deploying it"></textarea></div>
+          <div style="display:flex; gap: 10px;">
+            <button type="submit" class="btn btn-primary" style="flex:1;">Save course</button>
+            <button type="button" class="btn" id="cancel-edit" style="display:none;">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <div>
+        <table class="admin-table">
+          <thead>
+            <tr><th>Title</th><th>Price</th><th>Level</th><th></th></tr>
+          </thead>
+          <tbody id="admin-course-rows">
+            <tr><td colspan="4">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="../frontend/js/app.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

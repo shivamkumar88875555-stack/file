@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — BuildPath</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="logo"><span class="mark"></span>BuildPath</a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="courses.html">Courses</a>
+      <a href="my-courses.html">My courses</a>
+    </nav>
+    <div class="nav-actions" id="nav-actions"></div>
+  </div>
+</header>
+
+<div class="form-page">
+  <div id="payment-summary">
+    <div class="loader">Preparing checkout…</div>
+  </div>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="js/app.js"></script>
+<script src="js/payment.js"></script>
+</body>
+</html>
